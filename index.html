@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentMaster - Garaże, Magazyny, Mieszkania | Łomża, Białystok</title>
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GLXE62H2D6"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GLXE62H2D6');
+    </script>
+
+    <meta name="description" content="Wynajem garaży od 200 zł/mies., magazynów i mieszkań w Łomży i okolicach. Sprawdź dostępne oferty lub zgłoś swój lokal do podnajmu.">
+    <link rel="canonical" href="https://rentmaster.pages.dev/">
+
+    <!-- Szybsze ładowanie zewnętrznych zasobów -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Obsługa PWA na iOS (Safari) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="RentMaster">
+    <link rel="apple-touch-icon" href="image/logo/icon-192.png">
+    <meta property="og:title" content="RentMaster - Wynajem Garaży i Magazynów">
+    <meta property="og:description" content="Wynajem i podnajem nieruchomości: garaże, magazyny, mieszkania i działki na Podlasiu i Mazurach.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1500&auto=format&fit=crop">
+    <meta property="og:url" content="https://rentmaster.pages.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pl_PL">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RentMaster - Wynajem Garaży i Magazynów">
+    <meta name="twitter:description" content="Wynajem i podnajem nieruchomości w Łomży, Piszu, Białymstoku i Ostrołęce.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1500&auto=format&fit=crop">
+    <meta name="theme-color" content="#1a2a6c">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="image/logo/favicon-32x32.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "RentMaster",
+      "url": "https://rentmaster.pages.dev/",
+      "telephone": "+48574322909",
+      "areaServed": ["Łomża", "Białystok", "Ostrołęka", "Pisz"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PL",
+        "addressRegion": "Podlaskie"
+      }
+    }
+    </script>
+</head>
+<body>
+    
+    <!-- <div class="ribbon-wrapper">
+        <div class="ribbon">Strona w przebudowie</div>
+    </div> -->
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="index.html" class="logo" style="text-decoration: none;">Rent<span>Master</span></a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-nav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="main-nav">
+                <li><a href="#oferty">Oferty</a></li>
+                <li><a href="#miasta">Miasta</a></li>
+                <li class="dropdown">
+                    <a href="#podnajem" class="btn-highlight">Zgłoś swój lokal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#podnajem">Dla właścicieli</a>
+                        <a href="#oferty">Dla najemców</a>
+                    </div>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="btn-theme-toggle" aria-label="Przełącz motyw" title="Przełącz motyw">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Znajdź przestrzeń w Twoim mieście</h1>
+            <p>Bezpieczny wynajem i zyskowny podnajem nieruchomości na Podlasiu.</p>
+            
+            <div class="search-box">
+                <div class="search-field">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="city">
+                        <option value="all">Wszystkie miasta</option>
+                        <option value="lomza">Łomża</option>
+                        <option value="bialystok">Białystok</option>
+                        <option value="ostroleka">Ostrołęka</option>
+                        <option value="pisz">Pisz</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <i class="fas fa-warehouse" id="type-icon"></i>
+                    <select id="type" onchange="zmienIkoneTypu(this)">
+                        <option value="all">Wszystkie typy</option>
+                        <option value="garage">Garaż</option>
+                        <option value="storage">Magazyn</option>
+                        <option value="apartment">Mieszkanie</option>
+                        <option value="plot">Plac / Działka</option>
+                        <option value="other">Inne</option>
+                    </select>
+                </div>
+                <button class="btn-search" onclick="filtrujOgloszenia()">Szukaj ofert</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="oferty" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Najnowsze ogłoszenia</h2>
+                <p>Sprawdź dostępne lokale w Twojej okolicy</p>
+            </div>
+
+            <div class="property-grid" id="property-grid"></div>
+
+            <div id="no-results" style="display:none; text-align: center; padding: 50px 0; color: #666;">
+                <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 20px; color: #ddd;"></i>
+                <h3>Brak ofert spełniających kryteria</h3>
+                <p>Spróbuj zmienić filtry wyszukiwania.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="miasta" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Miasta, które obsługujemy</h2>
+                <p>Działamy lokalnie i znamy te rynki nieruchomości</p>
+            </div>
+            <div class="owner-grid">
+                <div class="owner-card"><h3>Łomża</h3><p>Garaże, mieszkania, działki.</p></div>
+                <div class="owner-card"><h3>Białystok</h3><p>Magazyny i nieruchomości miejskie.</p></div>
+                <div class="owner-card"><h3>Ostrołęka</h3><p>Wynajem garaży i przestrzeni użytkowych.</p></div>
+                <div class="owner-card"><h3>Pisz</h3><p>Lokalne oferty garaży i magazynów.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="podnajem" class="section owner-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Zarabiaj bez wysiłku na swojej nieruchomości</h2>
+                <p>Obsługujemy Łomżę, Ostrołękę, Białystok i Pisz</p>
+            </div>
+
+            <div class="owner-grid">
+                <div class="owner-card">
+                    <i class="fas fa-city"></i>
+                    <h3>Masz lokal w mieście?</h3>
+                    <p>Mieszkanie, garaż czy magazyn – jeśli nie masz czasu na zarządzanie, szukanie najemców i pilnowanie płatności, zrób to z nami.</p>
+                </div>
+                <div class="owner-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Zlec nam zarządzanie</h3>
+                    <p>Gwarantujemy stały czynsz dla Ciebie, a my zajmujemy się resztą. Sprawdź jak działa nasz model podnajmu.</p>
+                </div>
+                <div class="owner-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Zgłoś się do nas</h3>
+                    <p>Przygotujemy darmową wycenę potencjału Twojego garażu lub mieszkania w ciągu 24h.</p>
+                </div>
+            </div>
+            
+            <div class="cta-center">
+                <a href="tel:+48574322909" class="btn-main"><i class="fas fa-phone"></i> Zadzwoń i porozmawiajmy</a>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <h3>Lub napisz do nas</h3>
+                <form class="contact-form" onsubmit="wyslijFormularz(event)">
+                    <div class="form-group">
+                        <input type="text" name="imie" placeholder="Twoje imię" required spellcheck="true">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="telefon" placeholder="Numer telefonu" pattern="[0-9\s-]{9,}" title="Numer telefonu powinien składać się z 9 cyfr" required oninput="formatujTelefon(this)">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Twój email (opcjonalnie)">
+                    </div>
+                    <div class="form-group">
+                        <textarea name="wiadomosc" placeholder="Wiadomość (np. adres lokalu, metraż)" rows="4" required spellcheck="true"></textarea>
+                    </div>
+                    <div class="form-group form-consent">
+                        <label>
+                            <input type="checkbox" name="zgoda" required>
+                            Wyrażam zgodę na kontakt w sprawie mojego zapytania oraz przetwarzanie danych podanych w formularzu.
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-main">Wyślij zgłoszenie</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="trusted-section fade-in-section">
+                <!-- Loga innych stron -->
+                <div id="global-trusted-logos"></div>
+            </div>
+            <div class="footer-grid fade-in-section">
+                <div class="footer-info">
+                    <a href="index.html" class="logo" style="text-decoration: none;">Rent<span>Master</span></a>
+                    <p>Lider podnajmu garaży i magazynów na Podlasiu i Mazurach.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontakt</h4>
+                    <p><a href="tel:+48574322909"><i class="fas fa-phone-alt"></i> +48 574 322 909</a></p>
+                    <!-- <p><a href="mailto:biuro@rentmaster.pl"><i class="fas fa-envelope"></i> biuro@rentmaster.pl</a></p> -->
+                </div>
+                <div class="footer-social">
+                    <h4>Social Media</h4>
+                    <a href="#" class="fb-link" rel="nofollow"><i class="fab fa-facebook-square"></i> Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom fade-in-section">
+                <p>&copy; 2026 RentMaster. Wszelkie prawa zastrzeżone. | Realizacja: <a href="https://ziggy83pl.github.io/enterprise/index.html" target="_blank" rel="noopener noreferrer" id="version-text" class="logo-tooltip" data-tooltip="Zamów profesjonalną stronę WWW">Enterprise</a></p>
+                <button id="install-btn" class="btn-install" style="display: none;"><i class="fas fa-download"></i> Zainstaluj Aplikację</button>
+            </div>
+        </div>
+    </footer>
+
+    <button id="btn-back-to-top" onclick="topFunction()" aria-label="Wróć na górę strony">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-label="Galeria zdjęć" onclick="if(event.target === this) zamknijGalerie()">
+        <span class="close" onclick="zamknijGalerie()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Podgląd zdjęcia nieruchomości">
+        <a class="prev" onclick="zmienZdjecie(-1)">&#10094;</a>
+        <a class="next" onclick="zmienZdjecie(1)">&#10095;</a>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="opisy.js"></script>
+    <script src="https://ziggy83pl.github.io/zasoby/portfolio-logos.js" defer></script>
+    <script src="https://ziggy83pl.github.io/zasoby/magnifier.js" defer></script>
+</body>
+</html>
+
