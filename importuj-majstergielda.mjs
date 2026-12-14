@@ -99,8 +99,15 @@ for (const city of CITIES) {
     for (const category of CATEGORIES) {
         for (const [id, url] of await listingUrls(`${category}/${city.path}`)) urls.set(id, url);
     }
+    if (!urls.size) throw new Error(`Brak ofert: ${city.name} – plik nie został zmieniony`);
+
+    // Tylko ogłoszenia dodane z konta, bez pobranych przez portal z innych serwisów
+    const answer = JSON.parse(await get(`${BASE}api/v1/rentmaster/account-ads?ids=${[...urls.keys()].join(',')}`));
+    const fromAccounts = new Set(answer.data.map(String));
+
     let count = 0;
     for (const [id, url] of urls) {
+        if (!fromAccounts.has(id)) continue;
         // Oferty wpisane ręcznie w data.js mają pierwszeństwo
         if (SKIP.has(id) || ownData.includes(`${BASE}${id},`)) continue;
         const html = await get(url);
@@ -112,7 +119,6 @@ for (const city of CITIES) {
             console.warn(`Pominięto ${url}: ${err.message}`);
         }
     }
-    if (!count) throw new Error(`Brak ofert: ${city.name} – plik nie został zmieniony`);
     console.log(`${city.name}: ${count}`);
 }
 

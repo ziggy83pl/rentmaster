@@ -13,7 +13,7 @@ Nowoczesna strona internetowa służąca do prezentacji ofert wynajmu garaży, m
 - **Ogłoszenia zewnętrzne**: Opcjonalne pole `sourceUrl` pokazuje oznaczenie źródła i link do pełnej oferty. Kontakt odbywa się na stronie źródłowej, a nie przez numer RentMaster.
 
 ### Import ofert z MajsterGiełda.pl
-`node importuj-majstergielda.mjs` pobiera aktualne nieruchomości z Łomży i Ostrołęki do `oferty-majstergielda.js` (pliku nie edytuj ręcznie). Miasta ustawia się w `CITIES`, ogłoszenia pomijane w `SKIP`. Oferty z tym samym `sourceUrl` w `data.js` nie są dublowane.
+`node importuj-majstergielda.mjs` pobiera aktualne nieruchomości z Łomży i Ostrołęki, tylko dodane z konta na portalu (bez pobranych z innych serwisów), do `oferty-majstergielda.js` (pliku nie edytuj ręcznie). Miasta ustawia się w `CITIES`, ogłoszenia pomijane w `SKIP`. Oferty z tym samym `sourceUrl` w `data.js` nie są dublowane.
 
 Import działa automatycznie co godzinę przez GitHub Actions (`.github/workflows/import-ofert.yml`). Ręcznie: zakładka **Actions → Import ofert z MajsterGiełdy → Run workflow**.
 
