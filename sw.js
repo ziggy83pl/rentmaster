@@ -1,20 +1,21 @@
-const CACHE_NAME = 'rentmaster-v8';
+const CACHE_NAME = 'rentmaster-v10';
 
 // Pliki krytyczne - bez nich strona nie działa
 const ASSETS_CRITICAL = [
     '/',
-    '/index.html',
     '/style.css',
     '/opisy.js',
     '/manifest.json',
     '/image/logo/favicon-32x32.png',
-    '/image/logo/icon-192.png',
-    '/image/logo/icon-512.png'
+    '/image/logo/apple-touch-icon.png',
+    '/image/logo/web-app-manifest-192x192.png'
 ];
 
 // Pliki opcjonalne - próbujemy cache'ować, ale błąd nie zatrzyma instalacji
 const ASSETS_OPTIONAL = [
-    '/data.js'
+    '/data.js',
+    '/oferty-majstergielda.js',
+    '/zmiany-admina.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -63,8 +64,8 @@ self.addEventListener('fetch', (event) => {
     
     if (url.origin !== self.location.origin && !isCacheableCDN && !isCacheableImages && !isCacheableZasoby) return;
 
-    // Strategia Network First dla data.js (zawsze świeże dane gdy jest internet)
-    if (event.request.url.includes('data.js')) {
+    // Network First dla stron, skryptów i stylów - cache służy tylko offline
+    if (url.origin === self.location.origin && !/\.(png|jpe?g|webp)$/i.test(url.pathname)) {
         event.respondWith(
             fetch(event.request)
                 .then((response) => {
@@ -76,7 +77,10 @@ self.addEventListener('fetch', (event) => {
                     }
                     return response;
                 })
-                .catch(() => caches.match(event.request))
+                .catch(async () =>
+                    (await caches.match(event.request))
+                    || (event.request.mode === 'navigate' ? caches.match('/') : Response.error())
+                )
         );
         return;
     }
@@ -100,11 +104,6 @@ self.addEventListener('fetch', (event) => {
                     });
                 }
                 return networkResponse;
-            }).catch(() => {
-                // Fallback dla nawigacji - zwróć główną stronę z cache
-                if (event.request.mode === 'navigate') {
-                    return caches.match('/index.html');
-                }
             });
         })
     );

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RentMaster - Garaże, Magazyny, Mieszkania | Łomża, Białystok</title>
+    <title>RentMaster - Garaże i Magazyny | Łomża, Ostrołęka, Białystok</title>
     
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GLXE62H2D6"></script>
     <script>
@@ -13,7 +13,7 @@
     gtag('config', 'G-GLXE62H2D6');
     </script>
 
-    <meta name="description" content="Wynajem garaży od 200 zł/mies., magazynów i mieszkań w Łomży i okolicach. Sprawdź dostępne oferty lub zgłoś swój lokal do podnajmu.">
+    <meta name="description" content="Garaże, magazyny i lokale na wynajem w Łomży, Ostrołęce, Białymstoku i Piszu. Sprawdź oferty lub zgłoś nieruchomość do zarządzania.">
     <link rel="canonical" href="https://rentmaster.pages.dev/">
 
     <!-- Szybsze ładowanie zewnętrznych zasobów -->
@@ -27,15 +27,15 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RentMaster">
-    <link rel="apple-touch-icon" href="image/logo/icon-192.png">
+    <link rel="apple-touch-icon" href="image/logo/apple-touch-icon.png">
     <meta property="og:title" content="RentMaster - Wynajem Garaży i Magazynów">
-    <meta property="og:description" content="Wynajem i podnajem nieruchomości: garaże, magazyny, mieszkania i działki na Podlasiu i Mazurach.">
+    <meta property="og:description" content="Garaże, magazyny i lokale na wynajem w Łomży, Ostrołęce, Białymstoku i Piszu.">
     <meta property="og:image" content="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1500&auto=format&fit=crop">
     <meta property="og:url" content="https://rentmaster.pages.dev/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pl_PL">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RentMaster - Wynajem Garaży i Magazynów">
+    <meta name="twitter:title" content="RentMaster - Garaże i Magazyny | Łomża i Ostrołęka">
     <meta name="twitter:description" content="Wynajem i podnajem nieruchomości w Łomży, Piszu, Białymstoku i Ostrołęce.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1500&auto=format&fit=crop">
     <meta name="theme-color" content="#1a2a6c">
@@ -106,7 +106,7 @@
     <header class="hero">
         <div class="container">
             <h1>Znajdź przestrzeń w Twoim mieście</h1>
-            <p>Bezpieczny wynajem i zyskowny podnajem nieruchomości na Podlasiu.</p>
+            <p>Wynajem garaży, magazynów i lokali w Łomży, Ostrołęce i okolicach.</p>
             
             <a class="mg-pill" href="https://majstergielda.pl/" target="_blank" rel="noopener"><img src="majstergielda.png" alt="" width="28" height="28">Polecany przez MajsterGiełda.pl</a>
             <div class="search-box">
@@ -127,8 +127,18 @@
                         <option value="garage">Garaż</option>
                         <option value="storage">Magazyn</option>
                         <option value="apartment">Mieszkanie</option>
+                        <option value="house">Dom</option>
+                        <option value="commercial">Lokal użytkowy</option>
                         <option value="plot">Plac / Działka</option>
                         <option value="other">Inne</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <i class="fas fa-tag"></i>
+                    <select id="deal" aria-label="Rodzaj oferty">
+                        <option value="all">Wynajem i sprzedaż</option>
+                        <option value="rent">Wynajem</option>
+                        <option value="sale">Sprzedaż</option>
                     </select>
                 </div>
                 <button class="btn-search" onclick="filtrujOgloszenia()">Szukaj ofert</button>
@@ -183,7 +193,7 @@
                 </div>
                 <div class="owner-card">
                     <i class="fas fa-handshake"></i>
-                    <h3>Zlec nam zarządzanie</h3>
+                    <h3>Zleć nam zarządzanie</h3>
                     <p>Gwarantujemy stały czynsz dla Ciebie, a my zajmujemy się resztą. Sprawdź jak działa nasz model podnajmu.</p>
                 </div>
                 <div class="owner-card">
@@ -266,6 +276,8 @@
     </div>
 
     <script src="data.js"></script>
+    <script src="oferty-majstergielda.js"></script>
+    <script src="zmiany-admina.js"></script>
     <script src="opisy.js"></script>
     <script src="https://ziggy83pl.github.io/zasoby/portfolio-logos.js" defer></script>
     <script src="https://ziggy83pl.github.io/zasoby/magnifier.js" defer></script>

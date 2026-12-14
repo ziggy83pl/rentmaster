@@ -1,5 +1,104 @@
 const listingsData = [
     {
+        "id": "mg-lomza-garaz-dmowskiego",
+        "enabled": true,
+        "city": "lomza",
+        "type": "garage",
+        "title": "Garaż / magazyn do wynajęcia – ul. Dmowskiego",
+        "badge": "Łomża",
+        "sourceUrl": "https://majstergielda.pl/9816,garaz-magazyn-okazja-do-wynajecia-",
+        "mainImage": "https://majstergielda.pl/upload/photos/2026/11/1000018733.webp",
+        "gallery": [
+            "https://majstergielda.pl/upload/photos/2026/11/1000018733.webp",
+            "https://majstergielda.pl/upload/photos/2026/10/dmoskiego.webp",
+            "https://majstergielda.pl/upload/photos/2026/11/1000018736.webp",
+            "https://majstergielda.pl/upload/photos/2026/11/1000018734.webp",
+            "https://majstergielda.pl/upload/photos/2026/11/1000018737.webp",
+            "https://majstergielda.pl/upload/photos/2026/11/1000018735.webp"
+        ],
+        "params": [
+            {
+                "icon": "fa-map-marker-alt",
+                "text": "ul. Dmowskiego"
+            },
+            {
+                "icon": "fa-undo",
+                "text": "Kaucja 310 zł"
+            }
+        ],
+        "price": {
+            "value": 310,
+            "unit": "/mc netto"
+        },
+        "description": "Garaż lub magazyn do wynajęcia przy ul. Dmowskiego w Łomży. Nadaje się do przechowywania samochodu, motocykla, mebli, sprzętu budowlanego lub towaru. Kaucja zwrotna: 310 zł.<br><br>Cena i dostępność mogą się zmienić. Pełny opis oraz kontakt znajdziesz w ogłoszeniu źródłowym na MajsterGiełda.pl."
+    },
+    {
+        "id": "mg-ostroleka-garaz-kanal",
+        "enabled": true,
+        "city": "ostroleka",
+        "type": "garage",
+        "title": "Garaż z kanałem – Modrzejewskiej / Chemiczna",
+        "badge": "Ostrołęka",
+        "sourceUrl": "https://majstergielda.pl/11115,garaz-z-kanalem-do-wynajecia---ul-heleny-modrzejewskiej--chemiczna",
+        "mainImage": "https://majstergielda.pl/upload/photos/2026/12/1000017032.webp",
+        "gallery": [
+            "https://majstergielda.pl/upload/photos/2026/12/1000017032.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/modrzejewska.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/helena.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/1000017033.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/1000017034.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/1000017036.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/1000017035.webp"
+        ],
+        "params": [
+            {
+                "icon": "fa-map-marker-alt",
+                "text": "Modrzejewskiej / Chemiczna"
+            },
+            {
+                "icon": "fa-undo",
+                "text": "Kaucja 315 zł"
+            }
+        ],
+        "price": {
+            "value": 315,
+            "unit": "/mc"
+        },
+        "description": "Suchy i zadbany garaż z kanałem w rejonie ulic Heleny Modrzejewskiej i Chemicznej w Ostrołęce. Nadaje się do parkowania samochodu lub motocykla oraz do przechowywania rzeczy. Kaucja zwrotna: 315 zł.<br><br>Cena i dostępność mogą się zmienić. Pełny opis oraz kontakt znajdziesz w ogłoszeniu źródłowym na MajsterGiełda.pl."
+    },
+    {
+        "id": "mg-ostroleka-garaz-przemyslowa",
+        "enabled": true,
+        "city": "ostroleka",
+        "type": "garage",
+        "title": "Garaż / magazyn – ul. Przemysłowa, Ławy",
+        "badge": "Ostrołęka",
+        "sourceUrl": "https://majstergielda.pl/10241,duzy-zadbany-garaz--magazyn-do-wynajecia---ulprzemyslowa",
+        "mainImage": "https://majstergielda.pl/upload/photos/2026/12/1000018833.webp",
+        "gallery": [
+            "https://majstergielda.pl/upload/photos/2026/12/1000018833.webp",
+            "https://majstergielda.pl/upload/photos/2026/11/przemyslowa.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/1000018836.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/1000018835.webp",
+            "https://majstergielda.pl/upload/photos/2026/12/1000018834.webp"
+        ],
+        "params": [
+            {
+                "icon": "fa-map-marker-alt",
+                "text": "ul. Przemysłowa, Ławy"
+            },
+            {
+                "icon": "fa-undo",
+                "text": "Kaucja 280 zł"
+            }
+        ],
+        "price": {
+            "value": 280,
+            "unit": "/mc"
+        },
+        "description": "Przestronny, suchy i zadbany garaż, który może służyć również jako magazyn. Lokalizacja: ul. Przemysłowa w miejscowości Ławy, tuż za stacją paliw Targor. Kaucja zwrotna: 280 zł.<br><br>Cena i dostępność mogą się zmienić. Pełny opis oraz kontakt znajdziesz w ogłoszeniu źródłowym na MajsterGiełda.pl."
+    },
+    {
         "id": "pisz-garaz-1",
         "enabled": true,
         "city": "pisz",
@@ -72,7 +171,7 @@ const listingsData = [
         "mainImage": "image/ostroleka/ostroleka.png",
         "gallery": [
             "image/ostroleka/ostroleka.png",
-            "image/ostroleka/ostoleka2.png"
+            "image/ostroleka/ostroleka2.png"
         ],
         "availabilityDate": "Maj",
         "params": [
@@ -119,7 +218,7 @@ const listingsData = [
             "value": 152,
             "unit": "/mc"
         },
-        "description": "<strong>Zarabiaj na swoim garażu bez wysiłku!</strong><br><br>Masz wolny <strong>garaż lub magazynek w Łomży</strong>, ale brakuje Ci czasu na obsługę najemców? Mieszkasz <strong>za granicą</strong>? <strong>Zlec nam zarządzanie!</strong><br><br>Mamy <strong>spore doświadczenie w podnajmie</strong> – zajmiemy się wszystkim: od weryfikacji najemcy po stan techniczny. Twój obiekt będzie <strong>bezpieczny i zyskowny</strong>. Zapraszamy do kontaktu właścicieli z Łomży!<br><br><strong>Obszar działania:</strong><br><iframe src=\"https://maps.google.com/maps?q=Łomża&t=&z=12&ie=UTF8&iwloc=&output=embed\" width=\"100%\" height=\"300\" style=\"border:0; border-radius: 8px; margin-top: 10px; pointer-events: none;\" allowfullscreen=\"\" loading=\"lazy\"></iframe><a href=\"https://www.google.com/maps/dir/?api=1&destination=Łomża\" target=\"_blank\" class=\"btn-navigate\"><i class=\"fas fa-location-arrow\"></i> Nawiguj do celu</a>"
+        "description": "<strong>Zarabiaj na swoim garażu bez wysiłku!</strong><br><br>Masz wolny <strong>garaż lub magazynek w Łomży</strong>, ale brakuje Ci czasu na obsługę najemców? Mieszkasz <strong>za granicą</strong>? <strong>Zleć nam zarządzanie!</strong><br><br>Mamy <strong>spore doświadczenie w podnajmie</strong> – zajmiemy się wszystkim: od weryfikacji najemcy po stan techniczny. Twój obiekt będzie <strong>bezpieczny i zyskowny</strong>. Zapraszamy do kontaktu właścicieli z Łomży!<br><br><strong>Obszar działania:</strong><br><iframe src=\"https://maps.google.com/maps?q=Łomża&t=&z=12&ie=UTF8&iwloc=&output=embed\" width=\"100%\" height=\"300\" style=\"border:0; border-radius: 8px; margin-top: 10px; pointer-events: none;\" allowfullscreen=\"\" loading=\"lazy\"></iframe><a href=\"https://www.google.com/maps/dir/?api=1&destination=Łomża\" target=\"_blank\" class=\"btn-navigate\"><i class=\"fas fa-location-arrow\"></i> Nawiguj do celu</a>"
     },
     {
         "id": "lomza-kawalerka-1",

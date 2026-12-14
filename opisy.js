@@ -1,3 +1,21 @@
+const ofertyOryginalne = [
+    ...listingsData,
+    ...(typeof majstergieldaListings !== 'undefined' ? majstergieldaListings : [])
+];
+let wszystkieOferty = ofertyOryginalne;
+
+// Zmiany z panelu MajsterGiełdy; gdy portal nie odpowiada, używamy kopii z ostatniego importu
+async function wczytajZmiany() {
+    let zmiany = typeof zmianyAdmina !== 'undefined' ? zmianyAdmina : {};
+    try {
+        const res = await fetch('https://majstergielda.pl/api/v1/rentmaster', { signal: AbortSignal.timeout(2500) });
+        if (res.ok) zmiany = (await res.json()).data;
+    } catch (err) {
+        console.warn('Zmiany z panelu niedostępne, używam kopii:', err);
+    }
+    wszystkieOferty = ofertyOryginalne.map(o => ({ ...o, ...zmiany[o.id] }));
+}
+
 let aktualnaGaleria = [];
 let aktualnyIndeks = 0;
 let aktualnyZoom = 1;
@@ -17,7 +35,7 @@ function generateListingCard(data) {
 
     // Generuje cenę, jeśli istnieje
     const priceHTML = data.price 
-        ? `<div class="price">${data.price.value} zł <span>${data.price.unit}</span></div>` 
+        ? `<div class="price">${data.price.value.toLocaleString('pl-PL')} zł <span>${data.price.unit}</span></div>` 
         : '';
 
     // Generuje datę dostępności
@@ -26,13 +44,13 @@ function generateListingCard(data) {
         : '';
 
     // Dodaje specjalny styl dla obrazka, jeśli zdefiniowany
-    const imageStyle = data.imageStyle === 'contain' 
-        ? `background-size: contain; background-repeat: no-repeat; background-position: center; background-color: #222;` 
-        : '';
+    const imageClass = data.imageStyle === 'contain' ? ' class="contain"' : '';
 
-    // Generuje badge "WYNAJĘTE" jeśli flaga isRented jest ustawiona na true
-    const rentedHTML = data.isRented 
-        ? `<div class="rented-overlay"><div class="rented-text">WYNAJĘTE</div></div>` 
+    // Nakładka statusu; isRented to starszy zapis statusu "closed"
+    const status = data.status || (data.isRented ? 'closed' : 'active');
+    const statusText = { reserved: 'REZERWACJA', closed: data.deal === 'sale' ? 'SPRZEDANE' : 'WYNAJĘTE' }[status];
+    const rentedHTML = statusText 
+        ? `<div class="rented-overlay"><div class="rented-text">${statusText}</div></div>` 
         : '';
 
     // Generuje badge "OKAZJA"
@@ -40,14 +58,26 @@ function generateListingCard(data) {
         ? `<span class="badge-bargain">OKAZJA</span>` 
         : '';
 
+    const sourceBadge = data.sourceUrl
+        ? '<span class="source-badge">MajsterGiełda</span>'
+        : '';
+    const contactAction = data.sourceUrl
+        ? ''
+        : '<a href="tel:+48574322909" class="btn-call" title="Zadzwoń"><i class="fas fa-phone"></i></a>';
+    const sourceLink = data.sourceUrl
+        ? `<a class="source-link" href="${data.sourceUrl}" target="_blank" rel="noopener noreferrer">Pełne ogłoszenie i kontakt na MajsterGiełda.pl <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>`
+        : '';
+
     // Ustawienie zdjęcia głównego lub fallback (nopicture.png)
     const bgImage = data.mainImage ? data.mainImage : 'image/logo/nopicture.png';
 
     return `
-        <div class="property-card ${data.isBargain ? 'bargain-card' : ''}" id="oferta-${data.id}" data-city="${data.city}" data-type="${data.type}">
-            <div class="property-img" style="background-image: url('${bgImage}'); ${imageStyle}" onclick="otworzGalerie('${data.id}')" role="button" tabindex="0" aria-label="Otwórz galerię zdjęć" onkeydown="if(event.key==='Enter'||event.key===' ')otworzGalerie('${data.id}')" >
-                <span class="badge">${data.badge}</span>
+        <div class="property-card ${data.isBargain ? 'bargain-card' : ''}" id="oferta-${data.id}" data-city="${data.city}" data-type="${data.type}" data-deal="${data.deal || 'rent'}">
+            <div class="property-img" onclick="otworzGalerie('${data.id}')" role="button" tabindex="0" aria-label="Otwórz galerię zdjęć" onkeydown="if(event.key==='Enter'||event.key===' ')otworzGalerie('${data.id}')" >
+                <img src="${bgImage}"${imageClass} alt="" loading="lazy" onerror="this.onerror=null;this.src='image/logo/nopicture.png'">
+                <span class="badge">${data.badge}${data.deal === 'sale' ? ' · Sprzedaż' : ''}</span>
                 ${bargainBadge}
+                ${sourceBadge}
                 ${rentedHTML}
                 ${data.gallery && data.gallery.length > 0 ? '<div class="gallery-overlay"><i class="fas fa-camera"></i> Kliknij, aby zobaczyć galerię</div>' : ''}
             </div>
@@ -58,10 +88,11 @@ function generateListingCard(data) {
                 ${availabilityHTML}
                 <div class="buttons-container">
                     <button class="btn-view" onclick="pokazOpis('${data.id}', this)">Zobacz szczegóły</button>
-                    <a href="tel:+48574322909" class="btn-call" title="Zadzwoń"><i class="fas fa-phone"></i></a>
+                    ${contactAction}
                     <button class="btn-share" onclick="udostepnij('${data.id}')" title="Kopiuj link do ogłoszenia"><i class="fas fa-share-alt"></i></button>
                 </div>
-                <div id="opis-${data.id}" class="opis-animacja" style="color: #444; font-size: 0.95rem; line-height: 1.5;"></div>
+                ${sourceLink}
+                <div id="opis-${data.id}" class="opis-animacja" style="color: var(--text-main); font-size: 0.95rem; line-height: 1.5;"></div>
             </div>
         </div>
     `;
@@ -74,7 +105,7 @@ function pokazOpis(listingId, przycisk) {
     const czyOtwarte = kontener.classList.contains('otwarte');
 
     if (!czyOtwarte) {
-        const listing = listingsData.find(l => l.id === listingId);
+        const listing = wszystkieOferty.find(l => l.id === listingId);
         if (!listing) return;
 
         kontener.innerHTML = listing.description || "Brak opisu.";
@@ -107,7 +138,7 @@ function pokazOpis(listingId, przycisk) {
 }
 
 function otworzGalerie(listingId) {
-    const listing = listingsData.find(l => l.id === listingId);
+    const listing = wszystkieOferty.find(l => l.id === listingId);
     if (!listing || !listing.gallery || listing.gallery.length === 0) return;
 
     aktualnaGaleria = listing.gallery;
@@ -148,6 +179,7 @@ function zmienZoom(zmiana) {
 function filtrujOgloszenia() {
     const wybraneMiasto = document.getElementById('city').value;
     const wybranyTyp = document.getElementById('type').value;
+    const wybranaOferta = document.getElementById('deal').value;
     const karty = document.querySelectorAll('.property-card');
     let znaleziono = false;
 
@@ -157,7 +189,9 @@ function filtrujOgloszenia() {
         const zgodneMiasto = (wybraneMiasto === 'all' || wybraneMiasto === miastoKarty);
         const zgodnyTyp = (wybranyTyp === 'all' || wybranyTyp === typKarty);
 
-        if (zgodneMiasto && zgodnyTyp) {
+        const zgodnaOferta = (wybranaOferta === 'all' || wybranaOferta === karta.getAttribute('data-deal'));
+
+        if (zgodneMiasto && zgodnyTyp && zgodnaOferta) {
             karta.style.display = 'block';
             znaleziono = true;
         } else {
@@ -265,7 +299,7 @@ function topFunction() {
 }
 
 function udostepnij(listingId) {
-    const listing = listingsData.find(l => l.id === listingId);
+    const listing = wszystkieOferty.find(l => l.id === listingId);
     let url;
 
     // Sprawdź czy oferta ma dedykowany plik do udostępniania (dla Facebooka)
@@ -330,7 +364,7 @@ function pokazTylkoUdostepnionaOferte(listingId) {
     }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
     const navToggle = document.getElementById('nav-toggle');
     const mainNav = document.getElementById('main-nav');
     if (navToggle && mainNav) {
@@ -349,13 +383,13 @@ window.addEventListener('DOMContentLoaded', () => {
     const propertyGrid = document.querySelector('.property-grid');
     if (!propertyGrid) return;
 
+    await wczytajZmiany();
+
     // Generowanie kart ogłoszeń - jeden zapis DOM zamiast pętli (lepsza wydajność)
-    if (typeof listingsData !== 'undefined' && Array.isArray(listingsData)) {
-        propertyGrid.innerHTML = listingsData
-            .filter(listing => listing.enabled)
-            .map(generateListingCard)
-            .join('');
-    }
+    propertyGrid.innerHTML = wszystkieOferty
+        .filter(listing => listing.enabled && !listing.hidden)
+        .map(generateListingCard)
+        .join('');
 
     // Uruchom filtrowanie na starcie, aby obsłużyć brak wyników lub domyślne filtry
     filtrujOgloszenia();
@@ -412,6 +446,8 @@ function zmienIkoneTypu(select) {
         case 'garage': icon.classList.add('fa-warehouse'); break;
         case 'storage': icon.classList.add('fa-boxes'); break;
         case 'apartment': icon.classList.add('fa-building'); break;
+        case 'house': icon.classList.add('fa-home'); break;
+        case 'commercial': icon.classList.add('fa-store'); break;
         case 'plot': icon.classList.add('fa-layer-group'); break;
         case 'other': icon.classList.add('fa-question-circle'); break;
         default: icon.classList.add('fa-warehouse'); break;

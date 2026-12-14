@@ -8,12 +8,7 @@
   "theme_color": "#1a2a6c",
   "icons": [
     {
-      "src": "image/logo/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "image/logo/icon-512.png",
+      "src": "image/logo/web-app-manifest-192x192.png",
       "sizes": "512x512",
       "type": "image/png"
     }

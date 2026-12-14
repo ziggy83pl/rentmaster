@@ -1,0 +1,28 @@
+name: Import ofert z MajsterGiełdy
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: import-ofert
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node importuj-majstergielda.mjs
+      - name: Zapisz zmiany
+        run: |
+          git add oferty-majstergielda.js zmiany-admina.js
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Aktualizacja ofert z MajsterGiełdy"
+          git pull --rebase
+          git push

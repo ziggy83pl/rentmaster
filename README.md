@@ -10,6 +10,15 @@ Nowoczesna strona internetowa służąca do prezentacji ofert wynajmu garaży, m
 - **Baza Ofert**: Wszystkie ogłoszenia są przechowywane w pliku `data.js` jako tablica obiektów JSON. Pozwala to na łatwe dodawanie, edycję i usuwanie ofert bez ingerencji w kod HTML.
 - **Automatyczne Renderowanie**: Skrypt `opisy.js` generuje karty ogłoszeń na podstawie danych (tytuł, cena, zdjęcia, parametry).
 - **Statusy**: Obsługa flag `isRented` (nakładka "WYNAJĘTE") oraz `isBargain` (badge "OKAZJA").
+- **Ogłoszenia zewnętrzne**: Opcjonalne pole `sourceUrl` pokazuje oznaczenie źródła i link do pełnej oferty. Kontakt odbywa się na stronie źródłowej, a nie przez numer RentMaster.
+
+### Import ofert z MajsterGiełda.pl
+`node importuj-majstergielda.mjs` pobiera aktualne nieruchomości z Łomży i Ostrołęki do `oferty-majstergielda.js` (pliku nie edytuj ręcznie). Miasta ustawia się w `CITIES`, ogłoszenia pomijane w `SKIP`. Oferty z tym samym `sourceUrl` w `data.js` nie są dublowane.
+
+Import działa automatycznie co godzinę przez GitHub Actions (`.github/workflows/import-ofert.yml`). Ręcznie: zakładka **Actions → Import ofert z MajsterGiełdy → Run workflow**.
+
+### Zarządzanie ogłoszeniami
+Tymczasowo w panelu MajsterGiełdy: **RentMaster** (tylko właściciel). Strona pobiera zmiany z `https://majstergielda.pl/api/v1/rentmaster`, a import zapisuje ich kopię w `zmiany-admina.js` na wypadek awarii portalu.
 
 ### 2. Wyszukiwarka i Filtrowanie
 - **Filtry**: Użytkownik może filtrować oferty po mieście (Łomża, Białystok, Ostrołęka, Pisz) oraz typie nieruchomości (Garaż, Magazyn, Mieszkanie, Działka).
@@ -65,6 +74,7 @@ Aby dodać nowe ogłoszenie, otwórz plik `data.js` i dodaj nowy obiekt do tabli
     "badge": "Łomża",
     "mainImage": "sciezka/do/zdjecia.jpg",
     "gallery": ["zdjecie1.jpg", "zdjecie2.jpg"],
+    "sourceUrl": "https://przyklad.pl/ogloszenie", // opcjonalny link do oferty źródłowej
     "price": { "value": 300, "unit": "/mc" },
     "description": "Opis HTML...",
     "params": [

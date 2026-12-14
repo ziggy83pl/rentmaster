@@ -226,7 +226,7 @@ body.dark-mode .logo span {
     padding: 10px;
     border-radius: 50px;
     display: flex;
-    max-width: 800px;
+    max-width: 1000px;
     margin: 0 auto;
     box-shadow: var(--shadow-hover);
     border: 1px solid var(--card-border);
@@ -294,11 +294,21 @@ body.dark-mode .section-title h2 {
 
 .property-img {
     height: 200px;
-    background-size: cover;
-    background-position: center;
     position: relative;
     transition: transform 0.5s ease;
     cursor: pointer;
+}
+
+.property-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.property-img img.contain {
+    object-fit: contain;
+    background: #222;
 }
 
 .property-card:hover .property-img {
@@ -356,6 +366,41 @@ body.dark-mode .section-title h2 {
 }
 
 .btn-view:hover { background: var(--primary); color: white; }
+
+.source-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.source-link:hover {
+    background: var(--bg);
+    border-color: var(--primary);
+}
+
+.source-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 4;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #f5c400;
+    color: #0f1f3d;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
 
 .btn-call {
     width: 50px;
