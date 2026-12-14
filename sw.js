@@ -1,10 +1,11 @@
-const CACHE_NAME = 'rentmaster-v10';
+const CACHE_NAME = 'rentmaster-v11';
 
 // Pliki krytyczne - bez nich strona nie działa
 const ASSETS_CRITICAL = [
     '/',
     '/style.css',
     '/opisy.js',
+    '/cookies.js',
     '/manifest.json',
     '/image/logo/favicon-32x32.png',
     '/image/logo/apple-touch-icon.png',

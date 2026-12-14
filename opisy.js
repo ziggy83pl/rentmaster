@@ -108,7 +108,21 @@ function pokazOpis(listingId, przycisk) {
         const listing = wszystkieOferty.find(l => l.id === listingId);
         if (!listing) return;
 
-        kontener.innerHTML = listing.description || "Brak opisu.";
+        const szablon = document.createElement('template');
+        szablon.innerHTML = listing.description || "Brak opisu.";
+        // Mapa Google zapisuje cookies, więc ładujemy ją dopiero po kliknięciu
+        szablon.content.querySelectorAll('iframe').forEach(mapa => {
+            const przyciskMapy = document.createElement('button');
+            przyciskMapy.type = 'button';
+            przyciskMapy.className = 'btn-view map-consent';
+            przyciskMapy.textContent = 'Pokaż mapę (Google)';
+            przyciskMapy.onclick = () => {
+                przyciskMapy.replaceWith(mapa);
+                kontener.style.maxHeight = kontener.scrollHeight + 'px';
+            };
+            mapa.replaceWith(przyciskMapy);
+        });
+        kontener.replaceChildren(szablon.content);
         zabezpieczLinkiZewnetrzne(kontener);
         kontener.classList.add('otwarte');
         kontener.style.maxHeight = kontener.scrollHeight + "px";
