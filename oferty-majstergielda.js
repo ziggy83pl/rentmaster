@@ -44,21 +44,22 @@ const majstergieldaListings = [
         "description": "Garaż blaszany, utwardzony w środku wysoki 2.40cm. przy ul. Prądzyńskiego i H.Dobrzańskiego w Ostrołęce dam do wynajęcia."
     },
     {
-        "id": "mg-11051",
+        "id": "mg-11357",
         "enabled": true,
-        "city": "ostroleka",
-        "type": "storage",
+        "city": "lomza",
+        "type": "garage",
         "deal": "rent",
-        "title": "Magazyny samoobsługowe 24/7 | Self Storage | KuBox Ostrołęka",
-        "badge": "Ostrołęka",
-        "sourceUrl": "https://majstergielda.pl/11051,magazyny-samoobslugowe-247--self-storage--kubox-ostroleka",
-        "mainImage": "https://majstergielda.pl/upload/photos/2026/12/a31cdf1b2bd3d4b6885dd1d16a855bad.webp",
-        "gallery": [
-            "https://majstergielda.pl/upload/photos/2026/12/a31cdf1b2bd3d4b6885dd1d16a855bad.webp"
-        ],
+        "title": "Wynajmę garaż",
+        "badge": "Łomża",
+        "sourceUrl": "https://majstergielda.pl/11357,wynajme-garaz",
+        "mainImage": "",
+        "gallery": [],
         "params": [],
-        "price": null,
-        "description": "Brakuje Ci miejsca w domu, garażu lub firmie? Wynajmij nowoczesny magazyn samoobsługowy w KuBox i zyskaj bezpieczną przestrzeń do przechowywania swoich rzeczy - dostępna przez całą dobę, 7 dni w tygodniu. Dostęp 24/7 - przyjeżdżasz wtedy, kiedy potrzebujesz Monitoring i ogrodzony teren Własny klucz…"
+        "price": {
+            "value": 300,
+            "unit": "/mc"
+        },
+        "description": "Wynajmę garaż pod blokiem na ulicy Sybiraków 40. cena 300 zł,…"
     },
     {
         "id": "mg-10916",
