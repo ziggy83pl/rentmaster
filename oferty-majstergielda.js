@@ -60,36 +60,5 @@ const majstergieldaListings = [
             "unit": "/mc"
         },
         "description": "Wynajmę garaż pod blokiem na ulicy Sybiraków 40. cena 300 zł,…"
-    },
-    {
-        "id": "mg-10916",
-        "enabled": true,
-        "city": "lomza",
-        "type": "house",
-        "deal": "sale",
-        "title": "Sprzedam 6 letni mały dom",
-        "badge": "Łomża",
-        "sourceUrl": "https://majstergielda.pl/10916,sprzedam-6-letni-maly-dom",
-        "mainImage": "https://majstergielda.pl/upload/photos/2026/12/9c7d62edea84f1ce729ee55ed7c42580.webp",
-        "gallery": [
-            "https://majstergielda.pl/upload/photos/2026/12/9c7d62edea84f1ce729ee55ed7c42580.webp",
-            "https://majstergielda.pl/upload/photos/2026/12/f93eddbec9c16d9759778cabc2e4e9cd.webp",
-            "https://majstergielda.pl/upload/photos/2026/12/64ab6cc0169d40041755f67f19c5ade1.webp",
-            "https://majstergielda.pl/upload/photos/2026/12/e0bf0b20a58a569dbdde05cc4880bdad.webp",
-            "https://majstergielda.pl/upload/photos/2026/12/241eb794bfae695e2b8ead1d0a9a42f7.webp",
-            "https://majstergielda.pl/upload/photos/2026/12/61ae7ba4a4e7d419047f851e512cc57c.webp",
-            "https://majstergielda.pl/upload/photos/2026/12/38b3d2f7a9f4b20cfe252a3ac2a130d9.webp"
-        ],
-        "params": [
-            {
-                "icon": "fa-expand",
-                "text": "70 m²"
-            }
-        ],
-        "price": {
-            "value": 900000,
-            "unit": ""
-        },
-        "description": "Sprzedam dom jednorodzinny oddany do użytku w 2019 roku zlokalizowany w miejscowości Łęg Przedmiejski gm. Lelis. Nowoczesna nieruchomość dla osób szukających spokoju w otoczeniu lasów. Dom 70 m2 na działce leśno - budowlanej o powierzchni 1400 m2. Duży salon z kuchnią, 2 sypialnie, duża łazienka z o…"
     }
 ];
